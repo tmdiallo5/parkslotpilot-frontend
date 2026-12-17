@@ -17,13 +17,14 @@ const create = async({url, token, body}: CreateParams) => {
          `/api/${url}`,
          body,
          {
-            headers: {'accept': 'application/json', 'content-type': 'application/json'},
-            ...(token ? { Authorization: `Bearer ${token}` } : {})
+            headers: {
+                'accept': 'application/json', 
+                'content-type': 'application/json', 
+                ...(token ? { Authorization: `Bearer ${token}` } : {})
+            },
+            
          }
-         
-    
-        
-        
+                 
     )
     return response;
 }
@@ -44,4 +45,35 @@ const search = async({url, token}: Params) => {
     return data;
 
 }
-export {create, search}
+
+const cancel = async ({url, token}: Params) => {
+  const response = await axios.patch(
+    `/api/${url}`,
+    {},
+    {
+      headers: {
+        accept: 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      }
+    }
+  );
+
+  return response.data;
+}
+
+const update = async ({url, token, body}: CreateParams) => {
+      const response = await  axios.put(
+           `/api/${url}`, 
+           body,
+          {
+             headers: {
+                'accept': 'application/json',
+                'content-type': 'application/json',
+                ...(token ? {Authorization: `Bearer ${token}`}: {})
+           }
+          }
+        )
+        return response;
+}
+
+export {create, search, cancel, update}
