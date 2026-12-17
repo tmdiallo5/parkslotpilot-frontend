@@ -1,4 +1,4 @@
-import React, { useEffect, useReducer, useState } from "react";
+import React, { useEffect, useReducer } from "react";
 import GlobalApplicationReducer from "./GlobalApplicationReducer";
 import {
   DELETE_TOKEN,
@@ -6,7 +6,6 @@ import {
   LOGOUT,
   SET_TOKEN,
 } from "../utils/globalState";
-import { data } from "react-router";
 
 type StateType = {
   token?: string;

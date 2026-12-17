@@ -1,12 +1,13 @@
 import { NavLink } from "react-router";
 import { NAV_LINKS } from "../utils/data";
-import type { Profile } from "../type/Profie";
 import { useContext, useState } from "react";
 import { ChevronDownIcon, Bot } from "lucide-react";
 import { GlobalApplicationContext } from "../context/GlobalApplicationContextProvider";
 
 type NavProps = {
-  user?: Profile;
+  user?: {
+    firstName: string;
+  };
   isLoading?: boolean;
   isSuccess?: boolean;
   onOpenChat: () => void;

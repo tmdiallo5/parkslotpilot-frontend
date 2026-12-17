@@ -39,12 +39,7 @@ function LandingPage() {
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [selectedAddress, setSelectedAddresse] = useState<Address | null>(null);
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm<Credentials>({
+  const { register, handleSubmit, setValue } = useForm<Credentials>({
     resolver: yupResolver(schema),
   });
 
